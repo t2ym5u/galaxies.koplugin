@@ -99,8 +99,8 @@ function GalaxiesBoardWidget:paintTo(bb, x, y)
     end
 
     -- Grid lines
-    local thin  = 1
-    local thick = math.max(2, math.floor(cell * 0.08))
+    local thin  = self:lineWidth(1)
+    local thick = self:lineWidth(math.max(2, math.floor(cell * 0.08)))
     for i = 0, n do
         local lw = (i == 0 or i == n) and thick or thin
         -- The closing line sits inside the board so it doesn't spill past

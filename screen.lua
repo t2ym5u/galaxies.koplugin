@@ -156,6 +156,7 @@ function GalaxiesScreen:onClear()
 end
 
 function GalaxiesScreen:onReveal()
+    self.board.records_revealed = true -- not a solve (solveRecord)
     self.board:reveal()
     self.board_widget:refresh()
     self.plugin:saveState(self.board:serialize())
@@ -206,6 +207,15 @@ function GalaxiesScreen:updateStatus(msg)
     ScreenBase.updateStatus(self, status)
     -- Every move, hint, undo and reveal ends here, so the bar follows the board.
     self:refreshActionBar()
+end
+
+-- Records (game-common's puzzle_stats.lua): nil until the player solves the
+-- puzzle. No clock and no levels: counts per size only. "Show solution"
+-- fills the grid (board.records_revealed) and keeps it out of the records.
+function GalaxiesScreen:solveRecord()
+    local b = self.board
+    if not b.won then return nil end
+    return { size = T("%1×%1", b.n), assisted = b.records_revealed or nil }
 end
 
 -- Show solution marks the board won, so it ends the round too.
