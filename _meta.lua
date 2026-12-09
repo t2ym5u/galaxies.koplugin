@@ -2,5 +2,5 @@ local _ = require("gettext")
 return {
     fullname    = _("Galaxies"),
     description = _("Divide the grid into rotationally symmetric galaxies"),
-    version     = "1.7.1",
+    version     = "1.7.2",
 }
